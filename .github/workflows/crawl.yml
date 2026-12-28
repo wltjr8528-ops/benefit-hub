@@ -1,10 +1,8 @@
 name: Daily Benefit Crawler
 
 on:
-  # 매일 한국시간(KST) 오전 8시에 자동 실행 (UTC 23:00)
   schedule:
     - cron: '0 23 * * *'
-  # Actions 탭에서 수동으로 즉시 실행할 수 있도록 허용
   workflow_dispatch:
 
 permissions:

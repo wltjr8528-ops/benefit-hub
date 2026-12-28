@@ -2,7 +2,7 @@ name: Daily Benefit Crawler
 
 on:
   schedule:
-    - cron: '0 23 * * *'
+        - cron: '0 23 * * *'
   workflow_dispatch:
 
 permissions:
@@ -14,20 +14,20 @@ jobs:
 
     steps:
       - name: 저장소 코드 체크아웃
-        uses: actions/checkout@v4
+              uses: actions/checkout@v4
 
       - name: Python 3.11 설정
-        uses: actions/setup-python@v5
+              uses: actions/setup-python@v5
         with:
           python-version: '3.11'
 
       - name: 공공데이터 API 수집 스크립트 실행
-        env:
+              env:
           PUBLIC_DATA_API_KEY: ${{ secrets.PUBLIC_DATA_API_KEY }}
         run: python benefit_crawler.py
 
       - name: 변경된 benefits.json 자동 커밋 및 푸시
-        run: |
+              run: |
           if [ -f benefits.json ]; then
             git config --local user.email "github-actions[bot]@users.noreply.github.com"
             git config --local user.name "github-actions[bot]"

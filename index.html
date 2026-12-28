@@ -414,7 +414,7 @@
                 amount: '0세 월 100만원 / 1세 월 50만원',
                 target: '만 0~1세 아동 양육 가정 (어린이집 이용 시 보육료 차감)',
                 deadline: '출생 후 60일 이내 신청 시 소급',
-                url: 'https://www.gov.kr/portal/service/serviceInfo/135200005013'
+                url: 'https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00005168'
             },
             {
                 id: 'b-3',
@@ -425,7 +425,7 @@
                 amount: '출생아 1인당 50만원 (지역화폐)',
                 target: '출생일 기준 12개월 전부터 경기도 거주 가정',
                 deadline: '출생 후 12개월 이내',
-                url: 'https://www.gov.kr/portal/search?query=%EA%B2%BD%EA%B8%B0%EB%8F%84+%EC%82%B0%ED%9B%84%EC%A1%B0%EB%A6%AC%EB%B9%84'
+                url: 'https://search.naver.com/search.naver?query=%EA%B2%BD%EA%B8%B0%EB%8F%84+%EC%82%B0%ED%9B%84%EC%A1%B0%EB%A6%AC%EB%B9%84+%EC%A7%80%EC%9B%90+%EC%8B%A0%EC%B2%AD'
             },
             {
                 id: 'b-4',
@@ -436,7 +436,7 @@
                 amount: '첫째 30만원 / 둘째 50만원 / 셋째 100만원',
                 target: '출생신고일 기준 180일 이상 용인시 거주 가정',
                 deadline: '출생 후 1년 이내 (주민센터/정부24)',
-                url: 'https://www.gov.kr/portal/search?query=%EC%9A%A9%EC%9D%B8%EC%8B%9C+%EC%B6%9C%EC%82%B0%EC%A7%80%EC%9B%90%EA%B8%88'
+                url: 'https://search.naver.com/search.naver?query=%EC%9A%A9%EC%9D%B8%EC%8B%9C+%EC%B6%9C%EC%82%B0%EC%A7%80%EC%9B%90%EA%B8%88+%EC%8B%A0%EC%B2%AD'
             },
             {
                 id: 'b-9',
@@ -447,7 +447,7 @@
                 amount: '첫째 30만원 / 둘째 50만원 / 셋째 이상 차등',
                 target: '출생일 기준 180일 이상 성남시 거주 가정',
                 deadline: '출생 후 1년 이내 신청',
-                url: 'https://www.gov.kr/portal/search?query=%EC%84%B1%EB%82%A8%EC%8B%9C+%EC%B6%9C%EC%82%B0%EC%9E%A5%EB%A0%A4%EA%B8%88'
+                url: 'https://search.naver.com/search.naver?query=%EC%84%B1%EB%82%A8%EC%8B%9C+%EC%B6%9C%EC%82%B0%EC%9E%A5%EB%A0%A4%EA%B8%88+%EC%8B%A0%EC%B2%AD'
             },
             {
                 id: 'b-10',
@@ -458,7 +458,7 @@
                 amount: '출생아당 지역화폐 지원 (순위별 차등)',
                 target: '관내 주민등록 거주 출산 가정',
                 deadline: '출생 후 12개월 이내',
-                url: 'https://www.gov.kr/portal/search?query=%EA%B4%91%EC%A3%BC%EC%8B%9C+%EC%B6%9C%EC%82%B0%EA%B0%80%EC%A0%95+%EC%B6%95%ED%95%98%EA%B8%88'
+                url: 'https://search.naver.com/search.naver?query=%EA%B2%BD%EA%B8%B0+%EA%B4%91%EC%A3%BC%EC%8B%9C+%EC%B6%9C%EC%82%B0%EA%B0%80%EC%A0%95+%EC%B6%95%ED%95%98%EA%B8%88+%EC%8B%A0%EC%B2%AD'
             },
             {
                 id: 'b-5',
@@ -480,7 +480,7 @@
                 amount: '만 1~7세 연 120만원 (인천e음)',
                 target: '인천시 거주 및 부·모와 주민등록 동일 아동',
                 deadline: '매년 생일로부터 60일 이내',
-                url: 'https://www.gov.kr/portal/search?query=%EC%9D%B8%EC%B2%9C+%EC%B2%9C%EC%82%AC%EC%A7%80%EC%9B%90%EA%B8%88'
+                url: 'https://search.naver.com/search.naver?query=%EC%9D%B8%EC%B2%9C+%EC%B2%9C%EC%82%AC%EC%A7%80%EC%9B%90%EA%B8%88+%EC%8B%A0%EC%B2%AD'
             },
             {
                 id: 'b-7',
@@ -520,8 +520,8 @@
 
         function loadState() {
             try {
-                // v2로 키를 변경하여 이전 캐시(지자체 메인 홈페이지 링크)가 남지 않도록 초기화
-                benefits = JSON.parse(localStorage.getItem('benefit_hub_list_v2')) || DEFAULT_BENEFITS;
+                // v3로 키를 변경하여 이전 깨진 gov.kr 검색 링크 캐시가 남지 않도록 강제 초기화
+                benefits = JSON.parse(localStorage.getItem('benefit_hub_list_v3')) || DEFAULT_BENEFITS;
                 favIds = JSON.parse(localStorage.getItem('benefit_hub_fav_v1')) || [];
                 currentRegion = localStorage.getItem('benefit_hub_region_v1') || 'all';
                 currentSubRegion = localStorage.getItem('benefit_hub_subregion_v1') || 'all';
@@ -535,7 +535,7 @@
 
         function saveState() {
             try {
-                localStorage.setItem('benefit_hub_list_v2', JSON.stringify(benefits));
+                localStorage.setItem('benefit_hub_list_v3', JSON.stringify(benefits));
                 localStorage.setItem('benefit_hub_fav_v1', JSON.stringify(favIds));
                 localStorage.setItem('benefit_hub_region_v1', currentRegion);
                 localStorage.setItem('benefit_hub_subregion_v1', currentSubRegion);

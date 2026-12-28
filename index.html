@@ -425,7 +425,62 @@
                 amount: '출생아 1인당 50만원 (지역화폐)',
                 target: '출생일 기준 12개월 전부터 경기도 거주 가정',
                 deadline: '출생 후 12개월 이내',
-                url: 'https://search.naver.com/search.naver?query=%EA%B2%BD%EA%B8%B0%EB%8F%84+%EC%82%B0%ED%9B%84%EC%A1%B0%EB%A6%AC%EB%B9%84+%EC%A7%80%EC%9B%90+%EC%8B%A0%EC%B2%AD'
+                url: 'https://gg24.gg.go.kr/svcs/detail.do?svcId=12272'
+            },
+            {
+                id: 'b-4',
+                region: '경기',
+                subRegion: '용인시',
+                category: '출산/산후',
+                title: '용인시 출산지원금',
+                amount: '첫째 30만원 / 둘째 50만원 / 셋째 100만원',
+                target: '출생신고일 기준 180일 이상 용인시 거주 가정',
+                deadline: '출생 후 1년 이내 (주민센터/정부24)',
+                url: 'https://www.yongin.go.kr/home/health/healthFamily/healthFamily02/healthFamily02_01.jsp'
+            },
+            {
+                id: 'b-9',
+                region: '경기',
+                subRegion: '성남시',
+                category: '출산/산후',
+                title: '성남시 출산장려금',
+                amount: '첫째 30만원 / 둘째 50만원 / 셋째 이상 차등',
+                target: '출생일 기준 180일 이상 성남시 거주 가정',
+                deadline: '출생 후 1년 이내 신청',
+                url: 'https://www.seongnam.go.kr/city/1000462/10256/contents.do'
+            },
+            {
+                id: 'b-10',
+                region: '경기',
+                subRegion: '광주시',
+                category: '출산/산후',
+                title: '경기 광주시 출산가정 축하금',
+                amount: '출생아당 지역화폐 지원 (순위별 차등)',
+                target: '관내 주민등록 거주 출산 가정',
+                deadline: '출생 후 12개월 이내',
+                url: 'https://www.gjcity.go.kr/portal/contents.do?mId=0404020100'
+            },
+            {
+                id: 'b-5',
+                region: '서울',
+                subRegion: '서울시 전체',
+                category: '출산/산후',
+                title: '서울형 산후조리경비 지원',
+                amount: '출생아 1인당 100만원 바우처',
+                target: '서울시 거주 산모 (소득 기준 무관)',
+                deadline: '출생 후 60일 이내 신청',
+                url: 'https://www.seoulmomcare.com/'
+            },
+            {
+                id: 'b-6',
+                region: '인천',
+                subRegion: '인천시 전체',
+                category: '바우처/수당',
+                title: '인천 아이플러스 1억드림 (천사지원금)',
+                amount: '만 1~7세 연 120만원 (인천e음)',
+                target: '인천시 거주 및 부·모와 주민등록 동일 아동',
+                deadline: '매년 생일로부터 60일 이내',
+                url: 'https://www.incheon.go.kr/health/HE010301'
             },
             {
                 id: 'b-4',
@@ -520,8 +575,8 @@
 
         function loadState() {
             try {
-                // v3로 키를 변경하여 이전 깨진 gov.kr 검색 링크 캐시가 남지 않도록 강제 초기화
-                benefits = JSON.parse(localStorage.getItem('benefit_hub_list_v3')) || DEFAULT_BENEFITS;
+                // v4로 키를 변경하여 이전 네이버 검색 링크 캐시가 남지 않도록 강제 초기화
+                benefits = JSON.parse(localStorage.getItem('benefit_hub_list_v4')) || DEFAULT_BENEFITS;
                 favIds = JSON.parse(localStorage.getItem('benefit_hub_fav_v1')) || [];
                 currentRegion = localStorage.getItem('benefit_hub_region_v1') || 'all';
                 currentSubRegion = localStorage.getItem('benefit_hub_subregion_v1') || 'all';
@@ -535,7 +590,7 @@
 
         function saveState() {
             try {
-                localStorage.setItem('benefit_hub_list_v3', JSON.stringify(benefits));
+                localStorage.setItem('benefit_hub_list_v4', JSON.stringify(benefits));
                 localStorage.setItem('benefit_hub_fav_v1', JSON.stringify(favIds));
                 localStorage.setItem('benefit_hub_region_v1', currentRegion);
                 localStorage.setItem('benefit_hub_subregion_v1', currentSubRegion);

@@ -186,7 +186,7 @@
                 </div>
             </div>
 
-            <!-- 지원금 카드 그리드 (중간에 같은 모양의 쿠팡 네이티브 광고 카드 삽입) -->
+            <!-- 지원금 카드 그리드 (짝수 층 2번 칸에 같은 모양의 쿠팡 네이티브 광고 카드 자동 삽입) -->
             <div id="benefitGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5"></div>
         </section>
 
@@ -812,9 +812,43 @@
             }
 
             let cardsHtml = '';
-            const adInsertIndex = 3; // 4번째 지원금 카드 바로 뒤에 같은 모양의 네이티브 광고 카드 삽입
+            let slotIndex = 0; // 3열 그리드 기준 전체 칸 인덱스 (0부터 시작)
+            let adCount = 0;
+            const adSlotIds = [];
 
-            filtered.forEach((b, idx) => {
+            const makeAdCardHtml = (adNum) => {
+                const slotId = `benefitNativeAdSlot${adNum}`;
+                adSlotIds.push(slotId);
+                return `
+                    <article class="bg-white rounded-3xl border border-stone-200/80 shadow-xs hover:shadow-md transition-all p-5 flex flex-col justify-between gap-3">
+                        <div class="flex items-center justify-between gap-2">
+                            <div class="flex items-center gap-1.5">
+                                <span class="px-2.5 py-0.5 rounded-full bg-coralLight text-coral text-[11px] font-bold">AD · 추천</span>
+                                <span class="px-2 py-0.5 rounded-full bg-cream text-charcoalLight text-[10px] font-bold">육아템</span>
+                            </div>
+                            <span class="text-[10px] font-bold text-stone-400">쿠팡 파트너스</span>
+                        </div>
+                        <div id="${slotId}" class="w-full flex-1 flex items-center justify-center overflow-hidden rounded-2xl min-h-[250px] bg-cream/40"></div>
+                        <p class="text-[10px] text-stone-400 text-center leading-tight">
+                            이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
+                        </p>
+                    </article>`;
+            };
+
+            const isEvenRowCenterSlot = (idx) => {
+                const row = Math.floor(idx / 3) + 1; // 1-based 줄 번호
+                const col = (idx % 3) + 1;           // 1-based 칸 번호
+                return row % 2 === 0 && col === 2;   // 2줄 2칸, 4줄 2칸, 6줄 2칸 ...
+            };
+
+            filtered.forEach((b) => {
+                // 현재 놓일 칸이 짝수 층 2번 칸이면 광고 카드를 먼저 삽입
+                if (isEvenRowCenterSlot(slotIndex)) {
+                    adCount++;
+                    cardsHtml += makeAdCardHtml(adCount);
+                    slotIndex++;
+                }
+
                 const isFav = favIds.includes(b.id);
                 cardsHtml += `
                 <article class="bg-white rounded-3xl border border-stone-200/80 shadow-xs hover:shadow-md transition-all p-5 flex flex-col justify-between gap-4">
@@ -840,31 +874,22 @@
                         신청·상세 확인하기 <i class="fa-solid fa-arrow-up-right-from-square text-[10px] ml-1"></i>
                     </a>
                 </article>`;
-
-                if (idx === adInsertIndex && filtered.length >= 4) {
-                    cardsHtml += `
-                    <article class="bg-white rounded-3xl border border-stone-200/80 shadow-xs hover:shadow-md transition-all p-5 flex flex-col justify-between gap-3">
-                        <div class="flex items-center justify-between gap-2">
-                            <div class="flex items-center gap-1.5">
-                                <span class="px-2.5 py-0.5 rounded-full bg-coralLight text-coral text-[11px] font-bold">AD · 추천</span>
-                                <span class="px-2 py-0.5 rounded-full bg-cream text-charcoalLight text-[10px] font-bold">육아템</span>
-                            </div>
-                            <span class="text-[10px] font-bold text-stone-400">쿠팡 파트너스</span>
-                        </div>
-                        <div id="benefitNativeAdSlot1" class="w-full flex-1 flex items-center justify-center overflow-hidden rounded-2xl min-h-[250px] bg-cream/40"></div>
-                        <p class="text-[10px] text-stone-400 text-center leading-tight">
-                            이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
-                        </p>
-                    </article>`;
-                }
+                slotIndex++;
             });
 
             grid.innerHTML = cardsHtml;
 
-            const adSlot = document.getElementById('benefitNativeAdSlot1');
-            if (adSlot && existingBanner) {
-                adSlot.appendChild(existingBanner);
-            }
+            // 짝수 층 2번 칸 슬롯마다 배너 연결 (1번 슬롯은 기존 DOM 재사용, 2번 이후는 다이나믹 iframe으로 안전 렌더링)
+            adSlotIds.forEach((slotId, i) => {
+                const slotEl = document.getElementById(slotId);
+                if (!slotEl) return;
+                if (i === 0 && existingBanner) {
+                    slotEl.appendChild(existingBanner);
+                } else {
+                    slotEl.innerHTML = `
+                        <iframe src="https://ads-partners.coupang.com/widgets.html?id=1069037&template=carousel&trackingCode=AF8089594&subId=&width=300&height=250" width="300" height="250" frameborder="0" scrolling="no" referrerpolicy="unsafe-url" class="rounded-2xl"></iframe>`;
+                }
+            });
         }
 
         function openInterestRegionModal() {

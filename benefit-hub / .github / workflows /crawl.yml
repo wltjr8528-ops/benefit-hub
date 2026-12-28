@@ -1,0 +1,41 @@
+name: Daily Benefit Crawler
+
+on:
+  # 매일 한국시간(KST) 오전 8시에 자동 실행 (UTC 23:00)
+  schedule:
+- cron: '0 23 * * *'
+  # Actions 탭에서 수동으로 즉시 실행할 수 있도록 허용
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  crawl:
+    runs-on: ubuntu-latest
+
+    steps:
+- name: 저장소 코드 체크아웃
+        uses: actions/checkout@v4
+
+- name: Python 3.11 설정
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+- name: 공공데이터 API 수집 스크립트 실행
+        env:
+          PUBLIC_DATA_API_KEY: ${{ secrets.PUBLIC_DATA_API_KEY }}
+        run: python benefit_crawler.py
+
+- name: 변경된 benefits.json 자동 커밋 및 푸시
+        run: |
+          if [ -f benefits.json ]; then
+            git config --local user.email "github-actions[bot]@users.noreply.github.com"
+            git config --local user.name "github-actions[bot]"
+            git add benefits.json
+            git diff --staged --quiet || git commit -m "Auto-update benefits.json"
+            git push
+          else
+            echo "benefits.json 파일이 생성되지 않아 커밋을 건너뜁니다."
+          fi

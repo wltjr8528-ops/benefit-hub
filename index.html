@@ -8,6 +8,12 @@
     <meta name="description" content="서울·경기·인천 등 지자체별 출산축하금, 산후조리비, 첫만남이용권, 기저귀·분유 바우처, 아이돌봄 지원금 신청 일정과 필수 육아 소모품을 한눈에 모아보세요.">
     <meta name="keywords" content="지자체 육아지원금, 출산축하금, 산후조리비, 첫만남이용권, 아동수당, 기저귀 바우처, 어린이집 지원금, 경기도 출산지원금, 서울 출산지원금">
     <meta name="theme-color" content="#4A7C59">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="육아혜택 HUB">
+    <!-- PWA 매니페스트 및 앱 아이콘 연결 -->
+    <link rel="manifest" href="./manifest.json">
+    <link rel="apple-touch-icon" href="./icon-192.png">
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Inter & Noto Sans KR -->
@@ -1102,6 +1108,11 @@
 
         // PWA 홈 화면에 추가(앱 설치) 지원
         function initPWA() {
+            if ('serviceWorker' in navigator) {
+                navigator.serviceWorker.register('./sw.js')
+                    .then((reg) => console.info('[육아혜택 HUB PWA] Service Worker 등록 완료:', reg.scope))
+                    .catch((err) => console.info('[육아혜택 HUB PWA] Service Worker 등록 생략:', err));
+            }
             window.addEventListener('beforeinstallprompt', (e) => {
                 e.preventDefault();
                 deferredPrompt = e;

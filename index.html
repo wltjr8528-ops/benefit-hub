@@ -520,7 +520,8 @@
 
         function loadState() {
             try {
-                benefits = JSON.parse(localStorage.getItem('benefit_hub_list_v1')) || DEFAULT_BENEFITS;
+                // v2로 키를 변경하여 이전 캐시(지자체 메인 홈페이지 링크)가 남지 않도록 초기화
+                benefits = JSON.parse(localStorage.getItem('benefit_hub_list_v2')) || DEFAULT_BENEFITS;
                 favIds = JSON.parse(localStorage.getItem('benefit_hub_fav_v1')) || [];
                 currentRegion = localStorage.getItem('benefit_hub_region_v1') || 'all';
                 currentSubRegion = localStorage.getItem('benefit_hub_subregion_v1') || 'all';
@@ -534,7 +535,7 @@
 
         function saveState() {
             try {
-                localStorage.setItem('benefit_hub_list_v1', JSON.stringify(benefits));
+                localStorage.setItem('benefit_hub_list_v2', JSON.stringify(benefits));
                 localStorage.setItem('benefit_hub_fav_v1', JSON.stringify(favIds));
                 localStorage.setItem('benefit_hub_region_v1', currentRegion);
                 localStorage.setItem('benefit_hub_subregion_v1', currentSubRegion);

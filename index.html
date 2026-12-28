@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>육아혜택 HUB | 지자체별 출산·육아·어린이집 지원금 한눈에 모음</title>
+    <!-- SEO 메타 태그 -->
+    <meta name="description" content="서울·경기·인천 등 지자체별 출산축하금, 산후조리비, 첫만남이용권, 기저귀·분유 바우처, 아이돌봄 지원금 신청 일정과 필수 육아 소모품을 한눈에 모아보세요.">
+    <meta name="keywords" content="지자체 육아지원금, 출산축하금, 산후조리비, 첫만남이용권, 아동수당, 기저귀 바우처, 어린이집 지원금, 경기도 출산지원금, 서울 출산지원금">
+    <meta name="theme-color" content="#4A7C59">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Noto Sans KR -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: '#FAF8F5',
+                        creamDark: '#F2EFE9',
+                        sage: '#4A7C59',
+                        sageLight: '#E9F1EC',
+                        coral: '#D95D43',
+                        coralLight: '#FCECE8',
+                        mustard: '#E5B94E',
+                        mustardLight: '#FDF6E3',
+                        charcoal: '#2C2A29',
+                        charcoalLight: '#5C5855',
+                    },
+                    fontFamily: {
+                        sans: ['"Noto Sans KR"', 'Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #FAF8F5;
+            color: #2C2A29;
+            font-family: 'Noto Sans KR', 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        html { scroll-behavior: smooth; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .hero-pattern {
+            background-image: radial-gradient(rgba(74, 124, 89, 0.12) 1.5px, transparent 1.5px);
+            background-size: 20px 20px;
+        }
+        @keyframes modalIn {
+            from { opacity: 0; transform: translateY(12px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .animate-modal {
+            animation: modalIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- 상단 헤더 -->
+    <header class="sticky top-0 z-40 bg-cream/90 backdrop-blur-md border-b border-stone-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between py-3 gap-3">
+                <div class="flex items-center justify-between">
+                    <a href="#" onclick="resetFilters(); return false;" class="flex items-center gap-2.5 group">
+                        <div class="w-10 h-10 rounded-2xl bg-sage text-white flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+                            <i class="fa-solid fa-baby text-lg"></i>
+                        </div>
+                        <div>
+                            <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-charcoal leading-tight">
+                                육아혜택 <span class="text-sage">HUB</span>
+                            </h1>
+                            <p class="text-[11px] sm:text-xs font-medium text-charcoalLight">우리 동네 출산·육아·어린이집 지원금 모음</p>
+                        </div>
+                    </a>
+                    <button onclick="openAddBenefitModal()" class="md:hidden px-3 py-1.5 rounded-xl bg-sage text-white text-xs font-bold shadow-sm flex items-center gap-1">
+                        <i class="fa-solid fa-plus"></i> 제보/추가
+                    </button>
+                </div>
+
+                <!-- 검색창 & 액션 버튼 -->
+                <div class="flex items-center gap-2">
+                    <div class="relative flex-1 md:w-64">
+                        <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-stone-400 text-xs"></i>
+                        <input type="text" id="searchInput" oninput="renderAll()" placeholder="지역(예: 용인, 서울), 지원금명 검색..." class="w-full pl-8 pr-3 py-2 rounded-xl bg-white border border-stone-200 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-sage/40">
+                    </div>
+                    <button onclick="openAddBenefitModal()" class="hidden md:flex px-3.5 py-2 rounded-xl bg-sage hover:bg-[#3d684a] text-white text-xs font-bold shadow-sm transition-colors items-center gap-1.5">
+                        <i class="fa-solid fa-plus"></i> 지원금 추가
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 메인 컨텐츠 -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-9">
+
+        <!-- 1. 히어로 & 빠른 통계 -->
+        <section class="relative overflow-hidden bg-white rounded-3xl border border-stone-200/80 shadow-sm p-5 sm:p-8 hero-pattern">
+            <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                <div class="space-y-2 max-w-2xl">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sageLight text-sage text-xs font-bold">
+                        <i class="fa-solid fa-hand-holding-heart"></i> 놓치면 아까운 우리 동네 육아·출산 혜택
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-charcoal tracking-tight leading-snug">
+                        지자체별 <span class="text-sage">출산·육아 지원금</span>과<br class="hidden sm:inline"> 바우처·필수 육아템을 한눈에!
+                    </h2>
+                    <p class="text-xs sm:text-sm text-charcoalLight leading-relaxed">
+                        정부24·복지로·지자체 홈페이지마다 흩어져 있는 지원금 신청 조건과 마감일을 지역별로 쉽고 빠르게 확인하세요.
+                    </p>
+                </div>
+
+                <!-- 빠른 통계 -->
+                <div class="grid grid-cols-3 gap-2.5 sm:gap-3 lg:w-80 shrink-0">
+                    <div class="bg-cream/90 rounded-2xl p-3 sm:p-4 text-center border border-stone-200/70">
+                        <div class="text-xl sm:text-2xl font-extrabold text-sage" id="statTotal">0</div>
+                        <div class="text-[11px] font-medium text-charcoalLight mt-0.5">등록 지원금</div>
+                    </div>
+                    <div class="bg-cream/90 rounded-2xl p-3 sm:p-4 text-center border border-stone-200/70">
+                        <div class="text-xl sm:text-2xl font-extrabold text-coral" id="statRegions">4</div>
+                        <div class="text-[11px] font-medium text-charcoalLight mt-0.5">지원 지역</div>
+                    </div>
+                    <div class="bg-cream/90 rounded-2xl p-3 sm:p-4 text-center border border-stone-200/70">
+                        <div class="text-xl sm:text-2xl font-extrabold text-mustard" id="statFav">0</div>
+                        <div class="text-[11px] font-medium text-charcoalLight mt-0.5">찜한 혜택</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 카테고리 빠른 필터 태그 -->
+            <div class="relative z-10 mt-6 pt-5 border-t border-stone-200/60 flex flex-wrap items-center gap-2">
+                <span class="text-xs font-bold text-charcoalLight mr-1"><i class="fa-solid fa-filter mr-1"></i>유형:</span>
+                <button onclick="setCategory('')" class="cat-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-charcoal text-white transition-all" data-cat="">#전체</button>
+                <button onclick="setCategory('출산/산후')" class="cat-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-white hover:bg-coralLight text-coral border border-coral/30 transition-all" data-cat="출산/산후">#출산/산후</button>
+                <button onclick="setCategory('바우처/수당')" class="cat-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-white hover:bg-sageLight text-sage border border-sage/30 transition-all" data-cat="바우처/수당">#바우처/수당</button>
+                <button onclick="setCategory('어린이집/보육')" class="cat-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-white hover:bg-mustardLight text-amber-700 border border-mustard/50 transition-all" data-cat="어린이집/보육">#어린이집/보육</button>
+                <button onclick="setCategory('돌봄/대여')" class="cat-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-white hover:bg-stone-100 text-charcoal border border-stone-300 transition-all" data-cat="돌봄/대여">#돌봄/대여</button>
+            </div>
+        </section>
+
+        <!-- 2. 지자체별 지원금 디렉토리 섹션 -->
+        <section class="space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+                <div>
+                    <h3 class="text-xl sm:text-2xl font-extrabold text-charcoal flex items-center gap-2">
+                        <span class="w-8 h-8 rounded-xl bg-sageLight text-sage flex items-center justify-center text-sm">
+                            <i class="fa-solid fa-map-location-dot"></i>
+                        </span>
+                        지자체별 육아·출산 지원금
+                    </h3>
+                    <p class="text-xs sm:text-sm text-charcoalLight mt-1">
+                        지역 탭을 선택해 내가 받을 수 있는 혜택을 확인하고, 바로 신청 페이지로 이동하세요.
+                    </p>
+                </div>
+
+                <!-- 지역 필터 탭 -->
+                <div class="flex flex-wrap items-center gap-2">
+                    <div class="inline-flex bg-white p-1 rounded-2xl border border-stone-200 shadow-xs overflow-x-auto no-scrollbar">
+                        <button data-region="all" onclick="setRegion('all')" class="region-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-charcoal text-white transition-all whitespace-nowrap">전체</button>
+                        <button data-region="전국" onclick="setRegion('전국')" class="region-btn px-3.5 py-1.5 rounded-xl text-xs font-bold text-charcoalLight hover:bg-stone-100 transition-all whitespace-nowrap">전국 공통</button>
+                        <button data-region="경기" onclick="setRegion('경기')" class="region-btn px-3.5 py-1.5 rounded-xl text-xs font-bold text-charcoalLight hover:bg-stone-100 transition-all whitespace-nowrap">경기</button>
+                        <button data-region="서울" onclick="setRegion('서울')" class="region-btn px-3.5 py-1.5 rounded-xl text-xs font-bold text-charcoalLight hover:bg-stone-100 transition-all whitespace-nowrap">서울</button>
+                        <button data-region="인천" onclick="setRegion('인천')" class="region-btn px-3.5 py-1.5 rounded-xl text-xs font-bold text-charcoalLight hover:bg-stone-100 transition-all whitespace-nowrap">인천</button>
+                    </div>
+                    <!-- 시·군·구 상세 선택 드롭다운 (내 동네 저장) -->
+                    <select id="subRegionSelect" onchange="setSubRegion(this.value)" class="hidden px-3 py-2 rounded-2xl bg-sageLight/70 border border-sage/30 text-xs font-bold text-sage focus:outline-none focus:ring-2 focus:ring-sage/40">
+                        <option value="all">시·군·구 전체</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- 지원금 카드 그리드 -->
+            <div id="benefitGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5"></div>
+        </section>
+
+        <!-- 쿠팡 파트너스 검색 위젯 (중간 자연스러운 배치) -->
+        <section class="bg-white rounded-3xl border border-stone-200/80 shadow-xs p-5 sm:p-6 space-y-3">
+            <div class="flex items-center justify-between">
+                <span class="text-sm font-extrabold text-charcoal flex items-center gap-2">
+                    <i class="fa-solid fa-magnifying-glass text-sage"></i> 바우처·지원금으로 많이 찾는 육아템 검색
+                </span>
+                <span class="text-[10px] font-bold text-stone-400">AD</span>
+            </div>
+            <div class="w-full overflow-hidden rounded-2xl">
+                <iframe src="https://coupa.ng/cr1fb6" width="100%" height="75" frameborder="0" scrolling="no" referrerpolicy="unsafe-url"></iframe>
+            </div>
+            <p class="text-[11px] text-stone-400 text-center">
+                이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
+            </p>
+        </section>
+
+        <!-- 3. 첫만남이용권·출산 후 바로 쓰는 필수 소모품 4선 (수익화 연결) -->
+        <section id="itemsSection" class="space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+                <div>
+                    <h3 class="text-xl sm:text-2xl font-extrabold text-charcoal flex items-center gap-2">
+                        <span class="w-8 h-8 rounded-xl bg-coralLight text-coral flex items-center justify-center text-sm">
+                            <i class="fa-solid fa-cart-shopping"></i>
+                        </span>
+                        지원금 받고 바로 쟁이는 육아 필수템 4선
+                    </h3>
+                    <p class="text-xs sm:text-sm text-charcoalLight mt-1">
+                        출산 후·어린이집 입소 전 부모님들이 가장 많이 찾는 소모품 리스트입니다.
+                    </p>
+                </div>
+                <span class="text-[10px] font-bold text-stone-400">AD · 쿠팡 파트너스</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <article class="bg-white rounded-3xl border border-stone-200/80 shadow-xs hover:shadow-md transition-all p-5 flex flex-col justify-between gap-4">
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="px-2.5 py-0.5 rounded-full bg-sageLight text-sage text-[10px] font-extrabold">세탁 필수</span>
+                            <span class="text-[10px] font-bold text-stone-400">AD</span>
+                        </div>
+                        <a href="https://link.coupang.com/a/jEmvGPAzNQ" target="_blank" rel="noopener noreferrer" referrerpolicy="unsafe-url" class="w-full h-44 rounded-2xl bg-cream/60 border border-stone-100 flex items-center justify-center overflow-hidden p-2 group">
+                            <img src="https://image11.coupangcdn.com/image/affiliate/banner/77299b5af34dcceda1a964b69f2e2630@2x.jpg" alt="닥터베크만 컬러 앤 더트 컬렉터 이염방지 세탁용시트" class="max-h-full w-auto object-contain rounded-xl group-hover:scale-105 transition-transform" onerror="this.src='https://placehold.co/300x300/FAF8F5/4A7C59?text=AD+Item'">
+                        </a>
+                        <h4 class="text-sm sm:text-base font-extrabold text-charcoal">물빠짐·변색 방지 이염방지 시트</h4>
+                        <p class="text-xs text-charcoalLight leading-relaxed">조리원 퇴소 후 아기 옷과 성인 옷 세탁 시 물빠짐·이염을 막아주는 필수 소모품입니다.</p>
+                    </div>
+                    <a href="https://link.coupang.com/a/jEmvGPAzNQ" target="_blank" rel="noopener noreferrer" referrerpolicy="unsafe-url" class="w-full py-2.5 rounded-xl bg-sageLight hover:bg-sage text-sage hover:text-white text-xs font-extrabold text-center transition-colors">
+                        쿠팡 특가 확인 <i class="fa-solid fa-arrow-up-right-from-square text-[10px] ml-1"></i>
+                    </a>
+                </article>
+
+                <article class="bg-white rounded-3xl border border-stone-200/80 shadow-xs hover:shadow-md transition-all p-5 flex flex-col justify-between gap-4">
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="px-2.5 py-0.5 rounded-full bg-coralLight text-coral text-[10px] font-extrabold">원단 보호</span>
+                            <span class="text-[10px] font-bold text-stone-400">AD</span>
+                        </div>
+                        <a href="https://link.coupang.com/a/jEmxStNLe8" target="_blank" rel="noopener noreferrer" referrerpolicy="unsafe-url" class="w-full h-44 rounded-2xl bg-cream/60 border border-stone-100 flex items-center justify-center overflow-hidden p-2 group">
+                            <img src="https://img3a.coupangcdn.com/image/affiliate/banner/109e87a22b5e6ae0161e6519406b15d3@2x.jpg" alt="비앤비 유아 섬유 세제 시그니처향" class="max-h-full w-auto object-contain rounded-xl group-hover:scale-105 transition-transform" onerror="this.src='https://placehold.co/300x300/FAF8F5/D95D43?text=AD+Item'">
+                        </a>
+                        <h4 class="text-sm sm:text-base font-extrabold text-charcoal">오가닉 아기옷 중성 세제</h4>
+                        <p class="text-xs text-charcoalLight leading-relaxed">연약한 아기 피부와 아기옷 색 바램을 지켜주는 순한 중성 유아 세제 모음.</p>
+                    </div>
+                    <a href="https://link.coupang.com/a/jEmxStNLe8" target="_blank" rel="noopener noreferrer" referrerpolicy="unsafe-url" class="w-full py-2.5 rounded-xl bg-sageLight hover:bg-sage text-sage hover:text-white text-xs font-extrabold text-center transition-colors">
+                        쿠팡 특가 확인 <i class="fa-solid fa-arrow-up-right-from-square text-[10px] ml-1"></i>
+                    </a>
+                </article>
+
+                <article class="bg-white rounded-3xl border border-stone-200/80 shadow-xs hover:shadow-md transition-all p-5 flex flex-col justify-between gap-4">
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="px-2.5 py-0.5 rounded-full bg-mustardLight text-amber-700 text-[10px] font-extrabold">정리·보관</span>
+                            <span class="text-[10px] font-bold text-stone-400">AD</span>
+                        </div>
+                        <a href="https://link.coupang.com/a/jEmAoUCYI8" target="_blank" rel="noopener noreferrer" referrerpolicy="unsafe-url" class="w-full h-44 rounded-2xl bg-cream/60 border border-stone-100 flex items-center justify-center overflow-hidden p-2 group">
+                            <img src="https://image5.coupangcdn.com/image/affiliate/banner/554a459c8883caa3a89bb709f46b9134@2x.jpg" alt="씨인크 유아 논슬립 고리회전 옷걸이" class="max-h-full w-auto object-contain rounded-xl group-hover:scale-105 transition-transform" onerror="this.src='https://placehold.co/300x300/FAF8F5/E5B94E?text=AD+Item'">
+                        </a>
+                        <h4 class="text-sm sm:text-base font-extrabold text-charcoal">유아 논슬립 옷걸이 세트</h4>
+                        <p class="text-xs text-charcoalLight leading-relaxed">어린이집 등원복·바디수트 목 늘어남과 흘러내림 없이 깔끔하게 정리하세요.</p>
+                    </div>
+                    <a href="https://link.coupang.com/a/jEmAoUCYI8" target="_blank" rel="noopener noreferrer" referrerpolicy="unsafe-url" class="w-full py-2.5 rounded-xl bg-sageLight hover:bg-sage text-sage hover:text-white text-xs font-extrabold text-center transition-colors">
+                        쿠팡 특가 확인 <i class="fa-solid fa-arrow-up-right-from-square text-[10px] ml-1"></i>
+                    </a>
+                </article>
+
+                <article class="bg-white rounded-3xl border border-stone-200/80 shadow-xs hover:shadow-md transition-all p-5 flex flex-col justify-between gap-4">
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 text-[10px] font-extrabold">어린이집 준비</span>
+                            <span class="text-[10px] font-bold text-stone-400">AD</span>
+                        </div>
+                        <a href="https://link.coupang.com/a/jEmlmRNqPA" target="_blank" rel="noopener noreferrer" referrerpolicy="unsafe-url" class="w-full h-44 rounded-2xl bg-cream/60 border border-stone-100 flex items-center justify-center overflow-hidden p-2 group">
+                            <img src="https://img2a.coupangcdn.com/image/affiliate/banner/64af6cb37ceaa58fffe3635ed52924d4@2x.jpg" alt="모던모어 촘촘 튼튼 사각 세탁망" class="max-h-full w-auto object-contain rounded-xl group-hover:scale-105 transition-transform" onerror="this.src='https://placehold.co/300x300/FAF8F5/2C2A29?text=AD+Item'">
+                        </a>
+                        <h4 class="text-sm sm:text-base font-extrabold text-charcoal">미세 촘촘 세탁망 세트</h4>
+                        <p class="text-xs text-charcoalLight leading-relaxed">낮잠이불, 아기 손수건, 프린팅 상의 보풀을 막아주는 튼튼한 사각 세탁망.</p>
+                    </div>
+                    <a href="https://link.coupang.com/a/jEmlmRNqPA" target="_blank" rel="noopener noreferrer" referrerpolicy="unsafe-url" class="w-full py-2.5 rounded-xl bg-sageLight hover:bg-sage text-sage hover:text-white text-xs font-extrabold text-center transition-colors">
+                        쿠팡 특가 확인 <i class="fa-solid fa-arrow-up-right-from-square text-[10px] ml-1"></i>
+                    </a>
+                </article>
+            </div>
+            <p class="text-[11px] text-stone-400 text-center">
+                이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
+            </p>
+        </section>
+
+    </main>
+
+    <!-- 푸터 -->
+    <footer class="mt-12 bg-creamDark border-t border-stone-200/80 py-8 text-center px-4">
+        <div class="max-w-3xl mx-auto space-y-2">
+            <div class="text-sm font-bold text-charcoal">육아혜택 HUB | 우리 동네 출산·육아 지원금 모음</div>
+            <p class="text-xs text-charcoalLight">※ 지원 금액과 신청 자격은 지자체 예산 및 정책 변경에 따라 달라질 수 있으므로, 신청 전 반드시 정부24·복지로·지자체 공식 공고를 확인하세요.</p>
+            <p class="text-[11px] text-stone-500">이 사이트의 일부 링크 및 배너는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+        </div>
+    </footer>
+
+    <!-- 광고 팝업 모달 (신청 페이지 이동 클릭 시 노출: 첫 클릭 100%, 이후 40%) -->
+    <div id="adPopupModal" class="hidden fixed inset-0 z-50 bg-charcoal/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="relative bg-white rounded-3xl shadow-2xl w-full max-w-[340px] overflow-hidden animate-modal pt-10 px-5 pb-5 flex flex-col items-center gap-3">
+            <span class="absolute top-3.5 left-4 text-[11px] font-extrabold text-charcoal flex items-center gap-1.5">
+                <span class="px-1.5 py-0.5 rounded bg-coralLight text-coral text-[10px]">AD</span> 신청 전 챙기는 육아 필수템
+            </span>
+            <button onclick="closeAdAndNavigate()" class="absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-stone-100 hover:bg-stone-200 flex items-center justify-center text-charcoal transition-colors" aria-label="닫고 신청 페이지 이동">
+                <i class="fa-solid fa-xmark text-sm"></i>
+            </button>
+
+            <div class="w-[300px] h-[250px] rounded-2xl overflow-hidden border border-stone-100 flex items-center justify-center">
+                <script src="https://ads-partners.coupang.com/g.js"></script>
+                <script>
+                    new PartnersCoupang.G({"id":1069037,"template":"carousel","trackingCode":"AF8089594","width":"300","height":"250","tsource":""});
+                </script>
+            </div>
+
+            <button onclick="closeAdAndNavigate()" class="w-full py-2.5 rounded-xl bg-sage hover:bg-[#3d684a] text-white text-xs font-extrabold transition-colors">
+                닫고 신청 페이지로 이동 <i class="fa-solid fa-arrow-up-right-from-square text-[10px] ml-1"></i>
+            </button>
+            <p class="text-[10px] text-stone-400 text-center leading-relaxed">
+                이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
+            </p>
+        </div>
+    </div>
+
+    <!-- 지원금 직접 추가 모달 -->
+    <div id="addBenefitModal" class="hidden fixed inset-0 z-50 bg-charcoal/50 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl shadow-2xl w-full max-w-md overflow-hidden animate-modal">
+            <div class="px-6 py-4 bg-cream border-b border-stone-200 flex items-center justify-between">
+                <h4 class="text-base font-extrabold text-charcoal">새 육아 지원금 추가</h4>
+                <button onclick="closeAddBenefitModal()" class="w-8 h-8 rounded-full hover:bg-stone-200 flex items-center justify-center text-stone-500">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <form onsubmit="submitNewBenefit(event)" class="p-6 space-y-4">
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold mb-1">지역 *</label>
+                        <select id="bRegion" class="w-full px-3 py-2 rounded-xl border border-stone-200 text-sm bg-white">
+                            <option value="전국">전국 공통</option>
+                            <option value="경기">경기</option>
+                            <option value="서울">서울</option>
+                            <option value="인천">인천</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold mb-1">유형 *</label>
+                        <select id="bCat" class="w-full px-3 py-2 rounded-xl border border-stone-200 text-sm bg-white">
+                            <option value="출산/산후">출산/산후</option>
+                            <option value="바우처/수당">바우처/수당</option>
+                            <option value="어린이집/보육">어린이집/보육</option>
+                            <option value="돌봄/대여">돌봄/대여</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold mb-1">지원금 이름 *</label>
+                    <input id="bTitle" required placeholder="예: 용인시 출산지원금" class="w-full px-3 py-2 rounded-xl border border-stone-200 text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold mb-1">지원 금액/혜택 *</label>
+                    <input id="bAmount" required placeholder="예: 첫째 30만원, 둘째 50만원" class="w-full px-3 py-2 rounded-xl border border-stone-200 text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold mb-1">신청 대상 및 요약</label>
+                    <input id="bDesc" placeholder="예: 출생신고일 기준 180일 이상 거주 가정" class="w-full px-3 py-2 rounded-xl border border-stone-200 text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold mb-1">신청 사이트 URL *</label>
+                    <input id="bUrl" type="url" required placeholder="https://www.gov.kr" class="w-full px-3 py-2 rounded-xl border border-stone-200 text-sm">
+                </div>
+                <div class="flex gap-2 pt-2">
+                    <button type="button" onclick="closeAddBenefitModal()" class="flex-1 py-2.5 rounded-xl bg-stone-100 text-xs font-bold">취소</button>
+                    <button type="submit" class="flex-1 py-2.5 rounded-xl bg-sage text-white text-xs font-bold">등록하기</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 토스트 메시지 -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-2xl bg-charcoal text-white text-xs font-semibold shadow-xl opacity-0 pointer-events-none transition-all duration-300">
+        저장되었습니다.
+    </div>
+
+    <script>
+        // ==========================================
+        // 2. 초기 지자체 육아·출산 지원금 데이터 & 시·군·구 목록
+        // ==========================================
+        const SUB_REGIONS = {
+            '경기': ['용인시', '성남시', '수원시', '광주시', '화성시', '고양시', '부천시', '안양시', '남양주시', '평택시', '김포시', '파주시'],
+            '서울': ['강남구', '송파구', '서초구', '마포구', '영등포구', '성동구', '강동구', '양천구', '관악구', '노원구'],
+            '인천': ['연수구', '송도', '남동구', '부평구', '서구', '미추홀구', '계양구']
+        };
+
+        const DEFAULT_BENEFITS = [
+            {
+                id: 'b-1',
+                region: '전국',
+                subRegion: '전국 공통',
+                category: '바우처/수당',
+                title: '첫만남이용권 바우처',
+                amount: '첫째 200만원 / 둘째 이상 300만원',
+                target: '출생신고를 마친 아동 (국민행복카드 지급)',
+                deadline: '상시 신청 (아동 만 2세 전 사용)',
+                url: 'https://www.bokjiro.go.kr/'
+            },
+            {
+                id: 'b-2',
+                region: '전국',
+                subRegion: '전국 공통',
+                category: '바우처/수당',
+                title: '부모급여 (만 0~1세)',
+                amount: '0세 월 100만원 / 1세 월 50만원',
+                target: '만 0~1세 아동 양육 가정 (어린이집 이용 시 보육료 차감)',
+                deadline: '출생 후 60일 이내 신청 시 소급',
+                url: 'https://www.gov.kr/'
+            },
+            {
+                id: 'b-3',
+                region: '경기',
+                subRegion: '경기도 전체',
+                category: '출산/산후',
+                title: '경기도 산후조리비 지원',
+                amount: '출생아 1인당 50만원 (지역화폐)',
+                target: '출생일 기준 12개월 전부터 경기도 거주 가정',
+                deadline: '출생 후 12개월 이내',
+                url: 'https://www.gg.go.kr/'
+            },
+            {
+                id: 'b-4',
+                region: '경기',
+                subRegion: '용인시',
+                category: '출산/산후',
+                title: '용인시 출산지원금',
+                amount: '첫째 30만원 / 둘째 50만원 / 셋째 100만원',
+                target: '출생신고일 기준 180일 이상 용인시 거주 가정',
+                deadline: '출생 후 1년 이내 (주민센터/정부24)',
+                url: 'https://www.yongin.go.kr/'
+            },
+            {
+                id: 'b-9',
+                region: '경기',
+                subRegion: '성남시',
+                category: '출산/산후',
+                title: '성남시 출산장려금',
+                amount: '첫째 30만원 / 둘째 50만원 / 셋째 이상 차등',
+                target: '출생일 기준 180일 이상 성남시 거주 가정',
+                deadline: '출생 후 1년 이내 신청',
+                url: 'https://www.seongnam.go.kr/'
+            },
+            {
+                id: 'b-10',
+                region: '경기',
+                subRegion: '광주시',
+                category: '출산/산후',
+                title: '경기 광주시 출산가정 축하금',
+                amount: '출생아당 지역화폐 지원 (순위별 차등)',
+                target: '관내 주민등록 거주 출산 가정',
+                deadline: '출생 후 12개월 이내',
+                url: 'https://www.gjcity.go.kr/'
+            },
+            {
+                id: 'b-5',
+                region: '서울',
+                subRegion: '서울시 전체',
+                category: '출산/산후',
+                title: '서울형 산후조리경비 지원',
+                amount: '출생아 1인당 100만원 바우처',
+                target: '서울시 거주 산모 (소득 기준 무관)',
+                deadline: '출생 후 60일 이내 신청',
+                url: 'https://www.seoulmomcare.com/'
+            },
+            {
+                id: 'b-6',
+                region: '인천',
+                subRegion: '인천시 전체',
+                category: '바우처/수당',
+                title: '인천 아이플러스 1억드림 (천사지원금)',
+                amount: '만 1~7세 연 120만원 (인천e음)',
+                target: '인천시 거주 및 부·모와 주민등록 동일 아동',
+                deadline: '매년 생일로부터 60일 이내',
+                url: 'https://www.incheon.go.kr/'
+            },
+            {
+                id: 'b-7',
+                region: '전국',
+                subRegion: '전국 공통',
+                category: '어린이집/보육',
+                title: '보육료 · 유아학비 지원',
+                amount: '전액 또는 구간별 지원',
+                target: '어린이집·유치원 재원 아동',
+                deadline: '입소 전 사전 전환 신청 필수',
+                url: 'https://www.bokjiro.go.kr/'
+            },
+            {
+                id: 'b-8',
+                region: '전국',
+                subRegion: '전국 공통',
+                category: '돌봄/대여',
+                title: '기저귀 · 조제분유 지원사업',
+                amount: '기저귀 월 9만원 / 분유 월 11만원',
+                target: '저소득층 및 다자녀·장애인 가구 (만 2세 미만)',
+                deadline: '출생 후 60일 이내 신청 권장',
+                url: 'https://www.bokjiro.go.kr/'
+            }
+        ];
+
+        let benefits = [];
+        let favIds = [];
+        let currentRegion = 'all';
+        let currentSubRegion = 'all';
+        let currentCat = '';
+        // 광고 팝업 설정 (첫 클릭 100%, 2번째부터 40% 확률)
+        const AD_CONFIG = {
+            clickKey: 'benefit_hub_apply_click_count',
+            probability: 0.4
+        };
+        let pendingApplyUrl = null;
+
+        function loadState() {
+            try {
+                benefits = JSON.parse(localStorage.getItem('benefit_hub_list_v1')) || DEFAULT_BENEFITS;
+                favIds = JSON.parse(localStorage.getItem('benefit_hub_fav_v1')) || [];
+                currentRegion = localStorage.getItem('benefit_hub_region_v1') || 'all';
+                currentSubRegion = localStorage.getItem('benefit_hub_subregion_v1') || 'all';
+            } catch (e) {
+                benefits = [...DEFAULT_BENEFITS];
+                favIds = [];
+                currentRegion = 'all';
+                currentSubRegion = 'all';
+            }
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem('benefit_hub_list_v1', JSON.stringify(benefits));
+                localStorage.setItem('benefit_hub_fav_v1', JSON.stringify(favIds));
+                localStorage.setItem('benefit_hub_region_v1', currentRegion);
+                localStorage.setItem('benefit_hub_subregion_v1', currentSubRegion);
+            } catch (e) {}
+        }
+
+        // 공공데이터 API 수집 결과(benefits.json) 자동 연동
+        async function syncExternalBenefits() {
+            try {
+                const res = await fetch('./benefits.json?t=' + Date.now(), { cache: 'no-store' });
+                if (!res.ok) return;
+                const data = await res.json();
+                if (Array.isArray(data.items) && data.items.length > 0) {
+                    const userItems = benefits.filter(item => !String(item.id).startsWith('gov-'));
+                    benefits = [...data.items, ...userItems];
+                    saveState();
+                    renderAll();
+                }
+            } catch (e) {
+                console.info('[육아혜택 HUB] benefits.json 연동 대기 중:', e.message);
+            }
+        }
+
+        function resetFilters() {
+            currentRegion = 'all';
+            currentSubRegion = 'all';
+            currentCat = '';
+            document.getElementById('searchInput').value = '';
+            saveState();
+            setRegion('all');
+            setCategory('');
+        }
+
+        function updateSubRegionDropdown() {
+            const select = document.getElementById('subRegionSelect');
+            if (!select) return;
+            const list = SUB_REGIONS[currentRegion];
+            if (!list) {
+                select.classList.add('hidden');
+                select.innerHTML = '<option value="all">시·군·구 전체</option>';
+                return;
+            }
+            select.classList.remove('hidden');
+            select.innerHTML = `<option value="all">${currentRegion} 시·군·구 전체</option>` +
+                list.map(name => `<option value="${name}" ${name === currentSubRegion ? 'selected' : ''}>${name}</option>`).join('');
+        }
+
+        function setRegion(r) {
+            if (currentRegion !== r) {
+                currentSubRegion = 'all';
+            }
+            currentRegion = r;
+            document.querySelectorAll('.region-btn').forEach(btn => {
+                btn.className = btn.dataset.region === r
+                    ? 'region-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-charcoal text-white transition-all whitespace-nowrap'
+                    : 'region-btn px-3.5 py-1.5 rounded-xl text-xs font-bold text-charcoalLight hover:bg-stone-100 transition-all whitespace-nowrap';
+            });
+            updateSubRegionDropdown();
+            saveState();
+            renderAll();
+        }
+
+        function setSubRegion(sub) {
+            currentSubRegion = sub;
+            saveState();
+            renderAll();
+            if (sub !== 'all') {
+                showToast(`내 동네(${sub}) 기준으로 혜택이 필터링되었습니다!`);
+            }
+        }
+
+        function setCategory(c) {
+            currentCat = c;
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                btn.className = btn.dataset.cat === c
+                    ? 'cat-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-charcoal text-white transition-all'
+                    : 'cat-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-white hover:bg-stone-100 text-charcoal border border-stone-200 transition-all';
+            });
+            renderAll();
+        }
+
+        function renderAll() {
+            const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+            const filtered = benefits.filter(b => {
+                let matchR = true;
+                if (currentRegion === '전국') {
+                    matchR = b.region === '전국';
+                } else if (currentRegion !== 'all') {
+                    // 시/도 선택 시: 전국 공통 + 해당 시/도 공통 + 선택한 시·군·구 전용을 함께 표시
+                    const isNational = b.region === '전국';
+                    const isProvinceCommon = b.region === currentRegion && (b.subRegion.includes('전체') || b.subRegion === currentRegion);
+                    const isSelectedCity = currentSubRegion === 'all'
+                        ? b.region === currentRegion
+                        : (b.region === currentRegion && b.subRegion === currentSubRegion);
+                    matchR = isNational || isProvinceCommon || isSelectedCity;
+                }
+                const matchC = !currentCat || b.category === currentCat;
+                const matchQ = !q ||
+                    b.title.toLowerCase().includes(q) ||
+                    b.subRegion.toLowerCase().includes(q) ||
+                    b.amount.toLowerCase().includes(q) ||
+                    (b.target && b.target.toLowerCase().includes(q));
+                return matchR && matchC && matchQ;
+            });
+
+            // 정렬: 선택한 시·군·구 전용 → 시·도 공통 → 전국 공통 순
+            if (currentRegion !== 'all') {
+                filtered.sort((a, b) => {
+                    const rank = (item) => {
+                        if (currentSubRegion !== 'all' && item.region === currentRegion && item.subRegion === currentSubRegion) return 0;
+                        if (item.region === currentRegion) return 1;
+                        return 2;
+                    };
+                    return rank(a) - rank(b);
+                });
+            }
+
+            document.getElementById('statTotal').textContent = benefits.length;
+            document.getElementById('statFav').textContent = favIds.length;
+
+            const grid = document.getElementById('benefitGrid');
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div class="col-span-full bg-white rounded-3xl border border-stone-200 p-10 text-center text-sm text-charcoalLight">조건에 맞는 지원금이 없습니다.</div>`;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(b => {
+                const isFav = favIds.includes(b.id);
+                return `
+                <article class="bg-white rounded-3xl border border-stone-200/80 shadow-xs hover:shadow-md transition-all p-5 flex flex-col justify-between gap-4">
+                    <div class="space-y-2.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <div class="flex items-center gap-1.5 flex-wrap">
+                                <span class="px-2.5 py-0.5 rounded-full bg-sageLight text-sage text-[11px] font-bold">${b.subRegion}</span>
+                                <span class="px-2 py-0.5 rounded-full bg-cream text-charcoalLight text-[10px] font-bold">${b.category}</span>
+                            </div>
+                            <button onclick="toggleFav('${b.id}')" class="w-8 h-8 rounded-full hover:bg-cream flex items-center justify-center transition-colors">
+                                <i class="${isFav ? 'fa-solid text-coral' : 'fa-regular text-stone-300'} fa-heart"></i>
+                            </button>
+                        </div>
+                        <h4 class="text-base font-extrabold text-charcoal leading-snug">${b.title}</h4>
+                        <div class="text-sm font-extrabold text-coral">${b.amount}</div>
+                        <p class="text-xs text-charcoalLight leading-relaxed">${b.target}</p>
+                        <div class="text-[11px] font-semibold text-stone-500 bg-cream rounded-xl px-3 py-1.5">
+                            <i class="fa-regular fa-calendar-check text-sage mr-1"></i> ${b.deadline}
+                        </div>
+                    </div>
+                    <button onclick="handleApplyClick('${b.url}')" class="w-full py-2.5 rounded-xl bg-charcoal hover:bg-sage text-white text-xs font-extrabold transition-colors flex items-center justify-center gap-1.5">
+                        신청·상세 확인하기 <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                    </button>
+                </article>`;
+            }).join('');
+        }
+
+        function toggleFav(id) {
+            if (favIds.includes(id)) {
+                favIds = favIds.filter(x => x !== id);
+                showToast('찜 목록에서 해제되었습니다.');
+            } else {
+                favIds.push(id);
+                showToast('관심 지원금으로 찜했습니다!');
+            }
+            saveState();
+            renderAll();
+        }
+
+        function shouldShowAd() {
+            let count = 0;
+            try {
+                count = parseInt(localStorage.getItem(AD_CONFIG.clickKey) || '0', 10);
+                if (isNaN(count)) count = 0;
+                localStorage.setItem(AD_CONFIG.clickKey, String(count + 1));
+            } catch (e) {}
+            return (count === 0) ? true : (Math.random() < AD_CONFIG.probability);
+        }
+
+        function handleApplyClick(url) {
+            if (shouldShowAd()) {
+                pendingApplyUrl = url;
+                document.getElementById('adPopupModal').classList.remove('hidden');
+            } else {
+                window.open(url, '_blank', 'noopener,noreferrer');
+            }
+        }
+
+        function closeAdAndNavigate() {
+            document.getElementById('adPopupModal').classList.add('hidden');
+            if (pendingApplyUrl) {
+                const target = pendingApplyUrl;
+                pendingApplyUrl = null;
+                window.open(target, '_blank', 'noopener,noreferrer');
+            }
+        }
+
+        function openAddBenefitModal() {
+            document.getElementById('addBenefitModal').classList.remove('hidden');
+        }
+        function closeAddBenefitModal() {
+            document.getElementById('addBenefitModal').classList.add('hidden');
+        }
+        function submitNewBenefit(e) {
+            e.preventDefault();
+            const r = document.getElementById('bRegion').value;
+            benefits.unshift({
+                id: 'b-' + Date.now(),
+                region: r,
+                subRegion: r === '전국' ? '전국 공통' : r,
+                category: document.getElementById('bCat').value,
+                title: document.getElementById('bTitle').value.trim(),
+                amount: document.getElementById('bAmount').value.trim(),
+                target: document.getElementById('bDesc').value.trim() || '상세 조건은 공식 홈페이지 확인',
+                deadline: '지자체 공고 확인',
+                url: document.getElementById('bUrl').value.trim()
+            });
+            saveState();
+            renderAll();
+            e.target.reset();
+            closeAddBenefitModal();
+            showToast('새 지원금이 추가되었습니다!');
+        }
+
+        let toastTimer = null;
+        function showToast(msg) {
+            const t = document.getElementById('toast');
+            t.textContent = msg;
+            t.classList.remove('opacity-0', 'pointer-events-none');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => t.classList.add('opacity-0', 'pointer-events-none'), 2200);
+        }
+
+        window.onload = () => {
+            loadState();
+            setRegion(currentRegion);
+            setCategory(currentCat);
+            syncExternalBenefits();
+        };
+    </script>
+</body>
+</html>

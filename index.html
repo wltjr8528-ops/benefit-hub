@@ -80,9 +80,15 @@
                             <p class="text-[11px] sm:text-xs font-medium text-charcoalLight">우리 동네 출산·육아·어린이집 지원금 모음</p>
                         </div>
                     </a>
-                    <button onclick="openAddBenefitModal()" class="md:hidden px-3 py-1.5 rounded-xl bg-sage text-white text-xs font-bold shadow-sm flex items-center gap-1">
-                        <i class="fa-solid fa-plus"></i> 제보/추가
-                    </button>
+                    <!-- 모바일 버튼 -->
+                    <div class="md:hidden flex items-center gap-1.5">
+                        <button onclick="triggerPwaInstall()" class="px-2.5 py-1.5 rounded-xl bg-sageLight text-sage border border-sage/30 text-xs font-bold shadow-sm flex items-center gap-1">
+                            <i class="fa-solid fa-download"></i> 앱 설치
+                        </button>
+                        <button onclick="openAddBenefitModal()" class="px-3 py-1.5 rounded-xl bg-sage text-white text-xs font-bold shadow-sm flex items-center gap-1">
+                            <i class="fa-solid fa-plus"></i> 추가
+                        </button>
+                    </div>
                 </div>
 
                 <!-- 검색창 & 액션 버튼 -->
@@ -91,6 +97,9 @@
                         <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-stone-400 text-xs"></i>
                         <input type="text" id="searchInput" oninput="renderAll()" placeholder="지역(예: 용인, 서울), 지원금명 검색..." class="w-full pl-8 pr-3 py-2 rounded-xl bg-white border border-stone-200 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-sage/40">
                     </div>
+                    <button onclick="triggerPwaInstall()" class="hidden md:flex px-3.5 py-2 rounded-xl bg-sageLight hover:bg-sage text-sage hover:text-white border border-sage/30 text-xs font-bold transition-colors items-center gap-1.5">
+                        <i class="fa-solid fa-mobile-screen-button"></i> 앱 설치
+                    </button>
                     <button onclick="openAddBenefitModal()" class="hidden md:flex px-3.5 py-2 rounded-xl bg-sage hover:bg-[#3d684a] text-white text-xs font-bold shadow-sm transition-colors items-center gap-1.5">
                         <i class="fa-solid fa-plus"></i> 지원금 추가
                     </button>
@@ -124,7 +133,7 @@
                         <div class="text-[11px] font-medium text-charcoalLight mt-0.5">등록 지원금</div>
                     </button>
                     <button onclick="toggleInterestOnly()" id="statRegionCard" class="bg-cream/90 hover:bg-sageLight/60 rounded-2xl p-3 sm:p-4 text-center border border-stone-200/70 transition-all cursor-pointer" title="관심 지역 혜택 모아보기">
-                        <div class="text-base sm:text-lg font-extrabold text-coral truncate px-1" id="statRegionLabel">0곳</div>
+                        <div class="text-base sm:text-lg font-extrabold text-coral truncate px-1" id="statRegionLabel">설정</div>
                         <div class="text-[11px] font-medium text-charcoalLight mt-1 flex items-center justify-center gap-1">
                             <i class="fa-solid fa-location-dot text-[9px] text-coral"></i> 관심 지역
                         </div>
@@ -203,11 +212,11 @@
             </div>
             <div class="flex flex-wrap items-center justify-center gap-2 pt-1">
                 <span class="text-xs font-extrabold text-charcoal flex items-center gap-1">
-                    <i class="fa-solid fa-fire text-coral"></i> 추천 검색어
+                    <i class="fa-solid fa-fire text-coral"></i> 추천 검색어 (클릭 시 복사)
                 </span>
-                <span class="px-3 py-1 rounded-full bg-coralLight text-coral border border-coral/30 text-xs sm:text-sm font-extrabold tracking-tight">#바우처 기저귀</span>
-                <span class="px-3 py-1 rounded-full bg-sageLight text-sage border border-sage/30 text-xs sm:text-sm font-extrabold tracking-tight">#조제분유</span>
-                <span class="px-3 py-1 rounded-full bg-mustardLight text-amber-800 border border-mustard/50 text-xs sm:text-sm font-extrabold tracking-tight">#출산 준비물</span>
+                <button type="button" onclick="copyKeyword('바우처 기저귀')" class="px-3 py-1 rounded-full bg-coralLight hover:bg-coral text-coral hover:text-white border border-coral/30 text-xs sm:text-sm font-extrabold tracking-tight transition-colors">#바우처 기저귀</button>
+                <button type="button" onclick="copyKeyword('조제분유')" class="px-3 py-1 rounded-full bg-sageLight hover:bg-sage text-sage hover:text-white border border-sage/30 text-xs sm:text-sm font-extrabold tracking-tight transition-colors">#조제분유</button>
+                <button type="button" onclick="copyKeyword('출산 준비물')" class="px-3 py-1 rounded-full bg-mustardLight hover:bg-amber-500 text-amber-800 hover:text-white border border-mustard/50 text-xs sm:text-sm font-extrabold tracking-tight transition-colors">#출산 준비물</button>
             </div>
             <p class="text-[11px] text-stone-400 text-center">
                 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
@@ -411,6 +420,47 @@
         </div>
     </div>
 
+    <!-- 앱 설치(홈 화면에 추가) 가이드 모달 -->
+    <div id="pwaGuideModal" class="hidden fixed inset-0 z-50 bg-charcoal/50 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl shadow-2xl w-full max-w-md overflow-hidden animate-modal">
+            <div class="px-6 py-4 bg-cream border-b border-stone-200 flex items-center justify-between">
+                <h4 class="text-base font-extrabold text-charcoal flex items-center gap-2">
+                    <i class="fa-solid fa-mobile-screen-button text-sage"></i> 홈 화면에 추가 가이드
+                </h4>
+                <button onclick="closePwaGuideModal()" class="w-8 h-8 rounded-full hover:bg-stone-200 flex items-center justify-center text-stone-500">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="p-6 space-y-4 text-sm text-charcoalLight">
+                <div class="p-4 rounded-2xl bg-sageLight/50 border border-sage/20 space-y-2">
+                    <div class="font-extrabold text-sage flex items-center gap-2">
+                        <i class="fa-brands fa-apple text-base"></i> iOS (아이폰 / 아이패드 · Safari)
+                    </div>
+                    <ol class="list-decimal list-inside space-y-1 text-xs leading-relaxed text-charcoal">
+                        <li>하단 중앙의 <strong>공유(Share) <i class="fa-solid fa-arrow-up-from-bracket text-[10px]"></i></strong> 버튼을 누릅니다.</li>
+                        <li>메뉴를 아래로 내려 <strong>홈 화면에 추가</strong>를 선택합니다.</li>
+                        <li>우측 상단의 <strong>추가</strong>를 누르면 바탕화면에 아이콘이 생성됩니다.</li>
+                    </ol>
+                </div>
+                <div class="p-4 rounded-2xl bg-mustardLight/60 border border-mustard/40 space-y-2">
+                    <div class="font-extrabold text-amber-800 flex items-center gap-2">
+                        <i class="fa-brands fa-android text-base"></i> Android (Chrome)
+                    </div>
+                    <ol class="list-decimal list-inside space-y-1 text-xs leading-relaxed text-charcoal">
+                        <li>상단의 <strong>앱 설치</strong> 버튼을 누르거나 우측 상단 <strong>메뉴(⋮)</strong>를 엽니다.</li>
+                        <li><strong>앱 설치</strong> 또는 <strong>홈 화면에 추가</strong>를 선택하면 완료됩니다.</li>
+                    </ol>
+                </div>
+                <button id="guideDirectInstallBtn" onclick="triggerPwaInstall()" class="hidden w-full py-2.5 rounded-xl bg-sage hover:bg-[#3d684a] text-white text-sm font-bold shadow-sm transition-colors">
+                    지금 바로 앱 설치하기
+                </button>
+                <button onclick="closePwaGuideModal()" class="w-full py-2.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-charcoal text-sm font-bold transition-colors">
+                    닫기
+                </button>
+            </div>
+        </div>
+    </div>
+
     <!-- 토스트 메시지 -->
     <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-2xl bg-charcoal text-white text-xs font-semibold shadow-xl opacity-0 pointer-events-none transition-all duration-300">
         저장되었습니다.
@@ -553,6 +603,7 @@
         let currentRegion = 'all';
         let currentSubRegion = 'all';
         let currentCat = '';
+        let deferredPrompt = null;
 
         function loadState() {
             try {
@@ -1029,17 +1080,68 @@
             showToast('새 지원금이 추가되었습니다!');
         }
 
+        // 추천 검색어 원클릭 클립보드 복사
+        function copyKeyword(keyword) {
+            const done = () => showToast(`'${keyword}' 복사 완료! 위 검색창에 붙여넣기 하세요.`);
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(keyword).then(done).catch(() => fallbackCopy(keyword, done));
+            } else {
+                fallbackCopy(keyword, done);
+            }
+        }
+
+        function fallbackCopy(text, cb) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+            if (cb) cb();
+        }
+
+        // PWA 홈 화면에 추가(앱 설치) 지원
+        function initPWA() {
+            window.addEventListener('beforeinstallprompt', (e) => {
+                e.preventDefault();
+                deferredPrompt = e;
+                const btn = document.getElementById('guideDirectInstallBtn');
+                if (btn) btn.classList.remove('hidden');
+            });
+        }
+
+        async function triggerPwaInstall() {
+            if (!deferredPrompt) {
+                openPwaGuideModal();
+                return;
+            }
+            deferredPrompt.prompt();
+            const { outcome } = await deferredPrompt.userChoice;
+            if (outcome === 'accepted') {
+                showToast('육아혜택 HUB가 홈 화면에 추가되었습니다!');
+            }
+            deferredPrompt = null;
+        }
+
+        function openPwaGuideModal() {
+            document.getElementById('pwaGuideModal').classList.remove('hidden');
+        }
+        function closePwaGuideModal() {
+            document.getElementById('pwaGuideModal').classList.add('hidden');
+        }
+
         let toastTimer = null;
         function showToast(msg) {
             const t = document.getElementById('toast');
             t.textContent = msg;
             t.classList.remove('opacity-0', 'pointer-events-none');
             clearTimeout(toastTimer);
-            toastTimer = setTimeout(() => t.classList.add('opacity-0', 'pointer-events-none'), 2200);
+            toastTimer = setTimeout(() => t.classList.add('opacity-0', 'pointer-events-none'), 2400);
         }
 
         window.onload = () => {
             loadState();
+            initPWA();
             setRegion(currentRegion);
             setCategory(currentCat);
             syncExternalBenefits();

@@ -117,20 +117,22 @@
                     </p>
                 </div>
 
-                <!-- 빠른 통계 -->
+                <!-- 빠른 통계 (찜한 혜택 카드 클릭 시 바로 찜 목록 보기) -->
                 <div class="grid grid-cols-3 gap-2.5 sm:gap-3 lg:w-80 shrink-0">
-                    <div class="bg-cream/90 rounded-2xl p-3 sm:p-4 text-center border border-stone-200/70">
+                    <button onclick="resetFilters()" class="bg-cream/90 hover:bg-sageLight/60 rounded-2xl p-3 sm:p-4 text-center border border-stone-200/70 transition-colors cursor-pointer">
                         <div class="text-xl sm:text-2xl font-extrabold text-sage" id="statTotal">0</div>
                         <div class="text-[11px] font-medium text-charcoalLight mt-0.5">등록 지원금</div>
-                    </div>
+                    </button>
                     <div class="bg-cream/90 rounded-2xl p-3 sm:p-4 text-center border border-stone-200/70">
                         <div class="text-xl sm:text-2xl font-extrabold text-coral" id="statRegions">4</div>
                         <div class="text-[11px] font-medium text-charcoalLight mt-0.5">지원 지역</div>
                     </div>
-                    <div class="bg-cream/90 rounded-2xl p-3 sm:p-4 text-center border border-stone-200/70">
+                    <button onclick="toggleFavOnly()" id="statFavCard" class="bg-cream/90 hover:bg-coralLight/60 rounded-2xl p-3 sm:p-4 text-center border border-stone-200/70 transition-all cursor-pointer" title="내가 찜한 혜택만 모아보기">
                         <div class="text-xl sm:text-2xl font-extrabold text-mustard" id="statFav">0</div>
-                        <div class="text-[11px] font-medium text-charcoalLight mt-0.5">찜한 혜택</div>
-                    </div>
+                        <div class="text-[11px] font-medium text-charcoalLight mt-0.5 flex items-center justify-center gap-1">
+                            <i class="fa-solid fa-heart text-[9px] text-coral"></i> 찜한 혜택
+                        </div>
+                    </button>
                 </div>
             </div>
 
@@ -138,6 +140,9 @@
             <div class="relative z-10 mt-6 pt-5 border-t border-stone-200/60 flex flex-wrap items-center gap-2">
                 <span class="text-xs font-bold text-charcoalLight mr-1"><i class="fa-solid fa-filter mr-1"></i>유형:</span>
                 <button onclick="setCategory('')" class="cat-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-charcoal text-white transition-all" data-cat="">#전체</button>
+                <button onclick="setCategory('찜한혜택')" class="cat-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-white hover:bg-coralLight text-coral border border-coral/30 transition-all inline-flex items-center gap-1" data-cat="찜한혜택">
+                    <i class="fa-solid fa-heart text-[10px]"></i> 찜한 혜택
+                </button>
                 <button onclick="setCategory('출산/산후')" class="cat-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-white hover:bg-coralLight text-coral border border-coral/30 transition-all" data-cat="출산/산후">#출산/산후</button>
                 <button onclick="setCategory('바우처/수당')" class="cat-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-white hover:bg-sageLight text-sage border border-sage/30 transition-all" data-cat="바우처/수당">#바우처/수당</button>
                 <button onclick="setCategory('어린이집/보육')" class="cat-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-white hover:bg-mustardLight text-amber-700 border border-mustard/50 transition-all" data-cat="어린이집/보육">#어린이집/보육</button>
@@ -146,14 +151,14 @@
         </section>
 
         <!-- 2. 지자체별 지원금 디렉토리 섹션 -->
-        <section class="space-y-5">
+        <section id="benefitSection" class="space-y-5 scroll-mt-24">
             <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
                 <div>
                     <h3 class="text-xl sm:text-2xl font-extrabold text-charcoal flex items-center gap-2">
                         <span class="w-8 h-8 rounded-xl bg-sageLight text-sage flex items-center justify-center text-sm">
                             <i class="fa-solid fa-map-location-dot"></i>
                         </span>
-                        지자체별 육아·출산 지원금
+                        <span id="benefitSectionTitle">지자체별 육아·출산 지원금</span>
                     </h3>
                     <p class="text-xs sm:text-sm text-charcoalLight mt-1">
                         지역 탭을 선택해 내가 받을 수 있는 혜택을 확인하고, 바로 신청 페이지로 이동하세요.
@@ -565,6 +570,15 @@
             setCategory('');
         }
 
+        function toggleFavOnly() {
+            if (currentCat === '찜한혜택') {
+                setCategory('');
+            } else {
+                setCategory('찜한혜택');
+                document.getElementById('benefitSection').scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
         function updateSubRegionDropdown() {
             const select = document.getElementById('subRegionSelect');
             if (!select) return;
@@ -606,16 +620,45 @@
         function setCategory(c) {
             currentCat = c;
             document.querySelectorAll('.cat-btn').forEach(btn => {
-                btn.className = btn.dataset.cat === c
-                    ? 'cat-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-charcoal text-white transition-all'
-                    : 'cat-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-white hover:bg-stone-100 text-charcoal border border-stone-200 transition-all';
+                const isSelected = btn.dataset.cat === c;
+                if (btn.dataset.cat === '찜한혜택') {
+                    btn.className = isSelected
+                        ? 'cat-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-coral text-white transition-all inline-flex items-center gap-1 shadow-xs'
+                        : 'cat-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-white hover:bg-coralLight text-coral border border-coral/30 transition-all inline-flex items-center gap-1';
+                } else {
+                    btn.className = isSelected
+                        ? 'cat-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-charcoal text-white transition-all'
+                        : 'cat-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-white hover:bg-stone-100 text-charcoal border border-stone-200 transition-all';
+                }
             });
+
+            const favCard = document.getElementById('statFavCard');
+            const titleEl = document.getElementById('benefitSectionTitle');
+            if (c === '찜한혜택') {
+                if (favCard) favCard.classList.add('ring-2', 'ring-coral', 'bg-coralLight/50');
+                if (titleEl) titleEl.textContent = '내가 찜한 육아·출산 혜택';
+            } else {
+                if (favCard) favCard.classList.remove('ring-2', 'ring-coral', 'bg-coralLight/50');
+                if (titleEl) titleEl.textContent = '지자체별 육아·출산 지원금';
+            }
+
             renderAll();
         }
 
         function renderAll() {
             const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+            const isFavView = currentCat === '찜한혜택';
+
             const filtered = benefits.filter(b => {
+                if (isFavView) {
+                    const matchQ = !q ||
+                        b.title.toLowerCase().includes(q) ||
+                        b.subRegion.toLowerCase().includes(q) ||
+                        b.amount.toLowerCase().includes(q) ||
+                        (b.target && b.target.toLowerCase().includes(q));
+                    return favIds.includes(b.id) && matchQ;
+                }
+
                 let matchR = true;
                 if (currentRegion === '전국') {
                     matchR = b.region === '전국';
@@ -636,7 +679,7 @@
                 return matchR && matchC && matchQ;
             });
 
-            if (currentRegion !== 'all') {
+            if (!isFavView && currentRegion !== 'all') {
                 filtered.sort((a, b) => {
                     const rank = (item) => {
                         if (currentSubRegion !== 'all' && item.region === currentRegion && item.subRegion === currentSubRegion) return 0;
@@ -652,7 +695,16 @@
 
             const grid = document.getElementById('benefitGrid');
             if (filtered.length === 0) {
-                grid.innerHTML = `<div class="col-span-full bg-white rounded-3xl border border-stone-200 p-10 text-center text-sm text-charcoalLight">조건에 맞는 지원금이 없습니다.</div>`;
+                grid.innerHTML = isFavView
+                    ? `<div class="col-span-full bg-white rounded-3xl border border-stone-200 p-10 text-center space-y-2">
+                        <div class="w-12 h-12 mx-auto rounded-2xl bg-coralLight text-coral flex items-center justify-center text-xl">
+                            <i class="fa-regular fa-heart"></i>
+                        </div>
+                        <p class="text-sm font-bold text-charcoal">아직 찜한 혜택이 없습니다.</p>
+                        <p class="text-xs text-charcoalLight">마음에 드는 지원금 카드의 하트(♡)를 눌러 모아보세요!</p>
+                        <button onclick="setCategory('')" class="mt-2 px-4 py-2 rounded-xl bg-charcoal text-white text-xs font-bold hover:bg-sage transition-colors">전체 지원금 보러가기</button>
+                       </div>`
+                    : `<div class="col-span-full bg-white rounded-3xl border border-stone-200 p-10 text-center text-sm text-charcoalLight">조건에 맞는 지원금이 없습니다.</div>`;
                 return;
             }
 
@@ -666,7 +718,7 @@
                                 <span class="px-2.5 py-0.5 rounded-full bg-sageLight text-sage text-[11px] font-bold">${b.subRegion}</span>
                                 <span class="px-2 py-0.5 rounded-full bg-cream text-charcoalLight text-[10px] font-bold">${b.category}</span>
                             </div>
-                            <button onclick="toggleFav('${b.id}')" class="w-8 h-8 rounded-full hover:bg-cream flex items-center justify-center transition-colors">
+                            <button onclick="toggleFav('${b.id}')" class="w-8 h-8 rounded-full hover:bg-cream flex items-center justify-center transition-colors" title="${isFav ? '찜 해제' : '찜하기'}">
                                 <i class="${isFav ? 'fa-solid text-coral' : 'fa-regular text-stone-300'} fa-heart"></i>
                             </button>
                         </div>

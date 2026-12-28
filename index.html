@@ -117,16 +117,18 @@
                     </p>
                 </div>
 
-                <!-- 빠른 통계 (찜한 혜택 카드 클릭 시 바로 찜 목록 보기) -->
+                <!-- 빠른 통계 (관심 지역 / 찜한 혜택 카드 클릭 가능) -->
                 <div class="grid grid-cols-3 gap-2.5 sm:gap-3 lg:w-80 shrink-0">
                     <button onclick="resetFilters()" class="bg-cream/90 hover:bg-sageLight/60 rounded-2xl p-3 sm:p-4 text-center border border-stone-200/70 transition-colors cursor-pointer">
                         <div class="text-xl sm:text-2xl font-extrabold text-sage" id="statTotal">0</div>
                         <div class="text-[11px] font-medium text-charcoalLight mt-0.5">등록 지원금</div>
                     </button>
-                    <div class="bg-cream/90 rounded-2xl p-3 sm:p-4 text-center border border-stone-200/70">
-                        <div class="text-xl sm:text-2xl font-extrabold text-coral" id="statRegions">4</div>
-                        <div class="text-[11px] font-medium text-charcoalLight mt-0.5">지원 지역</div>
-                    </div>
+                    <button onclick="openInterestRegionModal()" class="bg-cream/90 hover:bg-sageLight/60 rounded-2xl p-3 sm:p-4 text-center border border-stone-200/70 transition-all cursor-pointer" title="관심 지역 설정하기">
+                        <div class="text-base sm:text-lg font-extrabold text-coral truncate px-1" id="statRegionLabel">전체</div>
+                        <div class="text-[11px] font-medium text-charcoalLight mt-1 flex items-center justify-center gap-1">
+                            <i class="fa-solid fa-location-dot text-[9px] text-coral"></i> 관심 지역
+                        </div>
+                    </button>
                     <button onclick="toggleFavOnly()" id="statFavCard" class="bg-cream/90 hover:bg-coralLight/60 rounded-2xl p-3 sm:p-4 text-center border border-stone-200/70 transition-all cursor-pointer" title="내가 찜한 혜택만 모아보기">
                         <div class="text-xl sm:text-2xl font-extrabold text-mustard" id="statFav">0</div>
                         <div class="text-[11px] font-medium text-charcoalLight mt-0.5 flex items-center justify-center gap-1">
@@ -174,7 +176,7 @@
                         <button data-region="서울" onclick="setRegion('서울')" class="region-btn px-3.5 py-1.5 rounded-xl text-xs font-bold text-charcoalLight hover:bg-stone-100 transition-all whitespace-nowrap">서울</button>
                         <button data-region="인천" onclick="setRegion('인천')" class="region-btn px-3.5 py-1.5 rounded-xl text-xs font-bold text-charcoalLight hover:bg-stone-100 transition-all whitespace-nowrap">인천</button>
                     </div>
-                    <!-- 시·군·구 상세 선택 드롭다운 (내 동네 저장) -->
+                    <!-- 시·군·구 상세 선택 드롭다운 -->
                     <select id="subRegionSelect" onchange="setSubRegion(this.value)" class="hidden px-3 py-2 rounded-2xl bg-sageLight/70 border border-sage/30 text-xs font-bold text-sage focus:outline-none focus:ring-2 focus:ring-sage/40">
                         <option value="all">시·군·구 전체</option>
                     </select>
@@ -291,41 +293,61 @@
                 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
             </p>
         </section>
-
     </main>
 
     <!-- 푸터 -->
-    <footer class="mt-12 bg-creamDark border-t border-stone-200/80 py-8 text-center px-4">
-        <div class="max-w-3xl mx-auto space-y-2">
-            <div class="text-sm font-bold text-charcoal">육아혜택 HUB | 우리 동네 출산·육아 지원금 모음</div>
-            <p class="text-xs text-charcoalLight">※ 지원 금액과 신청 자격은 지자체 예산 및 정책 변경에 따라 달라질 수 있으므로, 신청 전 반드시 정부24·복지로·지자체 공식 공고를 확인하세요.</p>
-            <p class="text-[11px] text-stone-500">이 사이트의 일부 링크 및 배너는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+    <footer class="mt-12 bg-creamDark border-t border-stone-200/80 py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-2.5">
+            <div class="inline-flex items-center gap-2 text-sm font-bold text-charcoal">
+                <span class="w-2.5 h-2.5 rounded-full bg-sage"></span>
+                육아혜택 HUB | 우리 동네 출산·육아 지원금 모음
+            </div>
+            <p class="text-xs text-charcoalLight">
+                ※ 실제 지원 금액과 신청 기준은 각 지자체 사정에 따라 변동될 수 있으므로 신청 전 공식 안내를 확인해 주세요.
+            </p>
+            <p class="text-[11px] text-stone-400">
+                추가한 지원금, 관심 지역, 찜 목록은 사용자의 브라우저(로컬 스토리지)에만 안전하게 저장됩니다.
+            </p>
         </div>
     </footer>
 
-    <!-- 광고 팝업 모달 -->
-    <div id="adPopupModal" class="hidden fixed inset-0 z-50 bg-charcoal/60 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="relative bg-white rounded-3xl shadow-2xl w-full max-w-[340px] overflow-hidden animate-modal pt-10 px-5 pb-5 flex flex-col items-center gap-3">
-            <span class="absolute top-3.5 left-4 text-[11px] font-extrabold text-charcoal flex items-center gap-1.5">
-                <span class="px-1.5 py-0.5 rounded bg-coralLight text-coral text-[10px]">AD</span> 신청 전 챙기는 육아 필수템
-            </span>
-            <button onclick="closeAdAndNavigate()" class="absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-stone-100 hover:bg-stone-200 flex items-center justify-center text-charcoal transition-colors" aria-label="닫고 신청 페이지 이동">
-                <i class="fa-solid fa-xmark text-sm"></i>
-            </button>
-
-            <div class="w-[300px] h-[250px] rounded-2xl overflow-hidden border border-stone-100 flex items-center justify-center">
-                <script src="https://ads-partners.coupang.com/g.js"></script>
-                <script>
-                    new PartnersCoupang.G({"id":1069037,"template":"carousel","trackingCode":"AF8089594","width":"300","height":"250","tsource":""});
-                </script>
+    <!-- 관심 지역 설정 모달 -->
+    <div id="interestRegionModal" class="hidden fixed inset-0 z-50 bg-charcoal/50 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl shadow-2xl w-full max-w-md overflow-hidden animate-modal">
+            <div class="px-6 py-4 bg-cream border-b border-stone-200 flex items-center justify-between">
+                <h4 class="text-base font-extrabold text-charcoal flex items-center gap-2">
+                    <i class="fa-solid fa-location-dot text-coral"></i> 관심 지역 설정
+                </h4>
+                <button onclick="closeInterestRegionModal()" class="w-8 h-8 rounded-full hover:bg-stone-200 flex items-center justify-center text-stone-500">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
             </div>
-
-            <button onclick="closeAdAndNavigate()" class="w-full py-2.5 rounded-xl bg-sage hover:bg-[#3d684a] text-white text-xs font-extrabold transition-colors">
-                닫고 신청 페이지로 이동 <i class="fa-solid fa-arrow-up-right-from-square text-[10px] ml-1"></i>
-            </button>
-            <p class="text-[10px] text-stone-400 text-center leading-relaxed">
-                이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
-            </p>
+            <form onsubmit="saveInterestRegion(event)" class="p-6 space-y-4">
+                <div>
+                    <label class="block text-xs font-bold mb-1.5">시·도 선택</label>
+                    <select id="modalRegionSelect" onchange="updateModalSubRegions()" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-sage/40">
+                        <option value="all">전체 지역</option>
+                        <option value="전국">전국 공통</option>
+                        <option value="경기">경기</option>
+                        <option value="서울">서울</option>
+                        <option value="인천">인천</option>
+                    </select>
+                </div>
+                <div id="modalSubRegionWrap" class="hidden">
+                    <label class="block text-xs font-bold mb-1.5">시·군·구 선택</label>
+                    <select id="modalSubRegionSelect" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-sage/40">
+                        <option value="all">시·군·구 전체</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold mb-1.5">또는 동네 직접 입력 (예: 용인시, 강남구)</label>
+                    <input id="modalCustomRegionInput" type="text" placeholder="목록에 없다면 직접 입력하세요" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 text-sm focus:outline-none focus:ring-2 focus:ring-sage/40">
+                </div>
+                <div class="flex gap-2 pt-2">
+                    <button type="button" onclick="closeInterestRegionModal()" class="flex-1 py-2.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-xs font-bold">취소</button>
+                    <button type="submit" class="flex-1 py-2.5 rounded-xl bg-sage hover:bg-[#3d684a] text-white text-xs font-bold">관심 지역 저장</button>
+                </div>
+            </form>
         </div>
     </div>
 
@@ -514,15 +536,9 @@
         let currentRegion = 'all';
         let currentSubRegion = 'all';
         let currentCat = '';
-        const AD_CONFIG = {
-            clickKey: 'benefit_hub_apply_click_count',
-            probability: 0.4
-        };
-        let pendingApplyUrl = null;
 
         function loadState() {
             try {
-                // v6으로 변경해 이전 중복/구형 링크 캐시를 완전히 초기화
                 benefits = JSON.parse(localStorage.getItem('benefit_hub_list_v6')) || DEFAULT_BENEFITS;
                 favIds = JSON.parse(localStorage.getItem('benefit_hub_fav_v1')) || [];
                 currentRegion = localStorage.getItem('benefit_hub_region_v1') || 'all';
@@ -579,6 +595,18 @@
             }
         }
 
+        function toggleFav(id) {
+            if (favIds.includes(id)) {
+                favIds = favIds.filter(x => x !== id);
+                showToast('찜 목록에서 해제되었습니다.');
+            } else {
+                favIds.push(id);
+                showToast('찜한 혜택에 추가되었습니다! ❤️');
+            }
+            saveState();
+            renderAll();
+        }
+
         function updateSubRegionDropdown() {
             const select = document.getElementById('subRegionSelect');
             if (!select) return;
@@ -613,7 +641,7 @@
             saveState();
             renderAll();
             if (sub !== 'all') {
-                showToast(`내 동네(${sub}) 기준으로 혜택이 필터링되었습니다!`);
+                showToast(`관심 지역(${sub}) 기준으로 혜택이 필터링되었습니다!`);
             }
         }
 
@@ -646,6 +674,9 @@
         }
 
         function renderAll() {
+            const grid = document.getElementById('benefitGrid');
+            if (!grid) return;
+
             const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
             const isFavView = currentCat === '찜한혜택';
 
@@ -692,19 +723,33 @@
 
             document.getElementById('statTotal').textContent = benefits.length;
             document.getElementById('statFav').textContent = favIds.length;
+            const regionLabelEl = document.getElementById('statRegionLabel');
+            if (regionLabelEl) {
+                if (currentSubRegion && currentSubRegion !== 'all') {
+                    regionLabelEl.textContent = currentSubRegion;
+                } else if (currentRegion && currentRegion !== 'all') {
+                    regionLabelEl.textContent = currentRegion;
+                } else {
+                    regionLabelEl.textContent = '전체';
+                }
+            }
 
-            const grid = document.getElementById('benefitGrid');
             if (filtered.length === 0) {
                 grid.innerHTML = isFavView
-                    ? `<div class="col-span-full bg-white rounded-3xl border border-stone-200 p-10 text-center space-y-2">
-                        <div class="w-12 h-12 mx-auto rounded-2xl bg-coralLight text-coral flex items-center justify-center text-xl">
-                            <i class="fa-regular fa-heart"></i>
-                        </div>
+                    ? `<div class="col-span-full bg-white rounded-3xl border border-stone-200 p-10 text-center space-y-3">
+                        <div class="text-3xl">🤍</div>
                         <p class="text-sm font-bold text-charcoal">아직 찜한 혜택이 없습니다.</p>
                         <p class="text-xs text-charcoalLight">마음에 드는 지원금 카드의 하트(♡)를 눌러 모아보세요!</p>
-                        <button onclick="setCategory('')" class="mt-2 px-4 py-2 rounded-xl bg-charcoal text-white text-xs font-bold hover:bg-sage transition-colors">전체 지원금 보러가기</button>
-                       </div>`
-                    : `<div class="col-span-full bg-white rounded-3xl border border-stone-200 p-10 text-center text-sm text-charcoalLight">조건에 맞는 지원금이 없습니다.</div>`;
+                        <button onclick="setCategory('')" class="mt-2 px-4 py-2 rounded-xl bg-sage text-white text-xs font-bold hover:bg-[#3d684a] transition-colors">
+                            전체 지원금 보러가기
+                        </button>
+                    </div>`
+                    : `<div class="col-span-full bg-white rounded-3xl border border-stone-200 p-10 text-center space-y-3">
+                        <p class="text-sm font-bold text-charcoal">조건에 맞는 지원금이 없습니다.</p>
+                        <button onclick="resetFilters()" class="px-4 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-charcoal text-xs font-bold transition-colors">
+                            전체 목록으로 돌아가기
+                        </button>
+                    </div>`;
                 return;
             }
 
@@ -724,56 +769,72 @@
                         </div>
                         <h4 class="text-base font-extrabold text-charcoal leading-snug">${b.title}</h4>
                         <div class="text-sm font-extrabold text-coral">${b.amount}</div>
-                        <p class="text-xs text-charcoalLight leading-relaxed">${b.target}</p>
-                        <div class="text-[11px] font-semibold text-stone-500 bg-cream rounded-xl px-3 py-1.5">
-                            <i class="fa-regular fa-calendar-check text-sage mr-1"></i> ${b.deadline}
+                        <p class="text-xs text-charcoalLight leading-relaxed">${b.target || '상세 조건은 공식 페이지 확인'}</p>
+                        <div class="text-[11px] font-semibold text-charcoalLight bg-cream rounded-xl px-3 py-2 flex items-center gap-1.5">
+                            <i class="fa-regular fa-calendar text-sage"></i>
+                            <span>${b.deadline || '상시 신청 / 지자체 공고 확인'}</span>
                         </div>
                     </div>
-                    <button onclick="handleApplyClick('${b.url}')" class="w-full py-2.5 rounded-xl bg-charcoal hover:bg-sage text-white text-xs font-extrabold transition-colors flex items-center justify-center gap-1.5">
-                        신청·상세 확인하기 <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
-                    </button>
+                    <a href="${b.url}" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 rounded-xl bg-charcoal hover:bg-sage text-white text-xs font-extrabold text-center transition-colors">
+                        신청·상세 확인하기 <i class="fa-solid fa-arrow-up-right-from-square text-[10px] ml-1"></i>
+                    </a>
                 </article>`;
             }).join('');
         }
 
-        function toggleFav(id) {
-            if (favIds.includes(id)) {
-                favIds = favIds.filter(x => x !== id);
-                showToast('찜 목록에서 해제되었습니다.');
+        function openInterestRegionModal() {
+            const rSelect = document.getElementById('modalRegionSelect');
+            const customInput = document.getElementById('modalCustomRegionInput');
+            if (rSelect) rSelect.value = currentRegion;
+            if (customInput) customInput.value = '';
+            updateModalSubRegions();
+            const subSelect = document.getElementById('modalSubRegionSelect');
+            if (subSelect && SUB_REGIONS[currentRegion] && SUB_REGIONS[currentRegion].includes(currentSubRegion)) {
+                subSelect.value = currentSubRegion;
+            }
+            document.getElementById('interestRegionModal').classList.remove('hidden');
+        }
+
+        function closeInterestRegionModal() {
+            document.getElementById('interestRegionModal').classList.add('hidden');
+        }
+
+        function updateModalSubRegions() {
+            const rVal = document.getElementById('modalRegionSelect').value;
+            const wrap = document.getElementById('modalSubRegionWrap');
+            const subSelect = document.getElementById('modalSubRegionSelect');
+            const list = SUB_REGIONS[rVal];
+            if (!list) {
+                wrap.classList.add('hidden');
+                subSelect.innerHTML = '<option value="all">시·군·구 전체</option>';
+                return;
+            }
+            wrap.classList.remove('hidden');
+            subSelect.innerHTML = `<option value="all">${rVal} 시·군·구 전체</option>` +
+                list.map(name => `<option value="${name}">${name}</option>`).join('');
+        }
+
+        function saveInterestRegion(e) {
+            e.preventDefault();
+            const customText = (document.getElementById('modalCustomRegionInput').value || '').trim();
+            if (customText) {
+                document.getElementById('searchInput').value = customText;
+                currentRegion = 'all';
+                currentSubRegion = customText;
+                saveState();
+                setRegion('all');
+                showToast(`관심 지역이 '${customText}'(으)로 설정되었습니다!`);
             } else {
-                favIds.push(id);
-                showToast('관심 지원금으로 찜했습니다!');
+                const rVal = document.getElementById('modalRegionSelect').value;
+                const sVal = document.getElementById('modalSubRegionSelect').value;
+                document.getElementById('searchInput').value = '';
+                currentRegion = rVal;
+                currentSubRegion = sVal;
+                setRegion(rVal);
+                showToast(sVal !== 'all' ? `관심 지역이 '${sVal}'(으)로 설정되었습니다!` : `관심 지역이 '${rVal === 'all' ? '전체' : rVal}'(으)로 설정되었습니다!`);
             }
-            saveState();
-            renderAll();
-        }
-
-        function shouldShowAd() {
-            let count = 0;
-            try {
-                count = parseInt(localStorage.getItem(AD_CONFIG.clickKey) || '0', 10);
-                if (isNaN(count)) count = 0;
-                localStorage.setItem(AD_CONFIG.clickKey, String(count + 1));
-            } catch (e) {}
-            return (count === 0) ? true : (Math.random() < AD_CONFIG.probability);
-        }
-
-        function handleApplyClick(url) {
-            if (shouldShowAd()) {
-                pendingApplyUrl = url;
-                document.getElementById('adPopupModal').classList.remove('hidden');
-            } else {
-                window.open(url, '_blank', 'noopener,noreferrer');
-            }
-        }
-
-        function closeAdAndNavigate() {
-            document.getElementById('adPopupModal').classList.add('hidden');
-            if (pendingApplyUrl) {
-                const target = pendingApplyUrl;
-                pendingApplyUrl = null;
-                window.open(target, '_blank', 'noopener,noreferrer');
-            }
+            closeInterestRegionModal();
+            document.getElementById('benefitSection').scrollIntoView({ behavior: 'smooth' });
         }
 
         function openAddBenefitModal() {
